@@ -1,0 +1,275 @@
+/* pages/crm/CRMLayout.css */
+.crm {
+  display: flex;
+  min-height: 100vh;
+  background: #f0f4f1;
+}
+
+/* Sidebar */
+.crm__sidebar {
+  width: 260px;
+  background: var(--verde-escuro);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  z-index: 200;
+  transition: transform 0.3s ease;
+  overflow-y: auto;
+}
+
+.crm__sidebar-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 24px 20px;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  font-size: 2rem;
+}
+
+.crm__sidebar-logo div strong {
+  display: block;
+  font-size: 1rem;
+  font-weight: 800;
+  color: #fff;
+}
+
+.crm__sidebar-logo div span {
+  font-size: 0.75rem;
+  color: var(--verde-medio);
+}
+
+.crm__nav {
+  flex: 1;
+  padding: 20px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.crm__nav-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: var(--radius-sm);
+  color: rgba(255,255,255,0.7);
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: all 0.2s;
+  text-decoration: none;
+}
+
+.crm__nav-link:hover {
+  background: rgba(255,255,255,0.1);
+  color: #fff;
+}
+
+.crm__nav-link--ativo {
+  background: var(--verde-claro);
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(76,175,112,0.4);
+}
+
+.crm__nav-icone { font-size: 1.2rem; }
+
+.crm__sidebar-footer {
+  padding: 20px;
+  border-top: 1px solid rgba(255,255,255,0.1);
+}
+
+.crm__usuario {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.crm__usuario-avatar {
+  width: 40px;
+  height: 40px;
+  background: var(--verde-claro);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+
+.crm__usuario strong { display: block; font-size: 0.9rem; color: #fff; }
+.crm__usuario span { font-size: 0.75rem; color: rgba(255,255,255,0.5); }
+
+.crm__btn-site, .crm__btn-logout {
+  flex: 1;
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  border: none;
+  font-family: var(--fonte-corpo);
+  transition: all 0.2s;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.crm__btn-site { background: rgba(255,255,255,0.15); color: #fff; }
+.crm__btn-site:hover { background: rgba(255,255,255,0.25); }
+.crm__btn-logout { background: rgba(220,53,69,0.3); color: #ffb3b3; }
+.crm__btn-logout:hover { background: rgba(220,53,69,0.5); }
+
+/* Main content */
+.crm__main {
+  flex: 1;
+  margin-left: 260px;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.crm__header {
+  background: var(--branco);
+  padding: 16px 32px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.crm__hamburger {
+  display: none;
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: var(--cinza-escuro);
+  padding: 4px;
+}
+
+.crm__titulo-pagina {
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: var(--preto);
+  flex: 1;
+}
+
+.crm__header-usuario {
+  font-size: 0.9rem;
+  color: var(--cinza);
+  font-weight: 600;
+}
+
+.crm__conteudo {
+  padding: 32px;
+  flex: 1;
+}
+
+.crm__overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  z-index: 199;
+}
+
+/* Componentes comuns do CRM */
+.crm__card {
+  background: var(--branco);
+  border-radius: var(--radius);
+  padding: 28px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  margin-bottom: 24px;
+}
+
+.crm__card-titulo {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: var(--preto);
+  margin-bottom: 20px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--verde-suave);
+}
+
+.crm__tabela {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.crm__tabela th {
+  text-align: left;
+  padding: 12px 16px;
+  background: var(--cinza-claro);
+  color: var(--cinza-escuro);
+  font-size: 0.8rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.crm__tabela td {
+  padding: 14px 16px;
+  border-bottom: 1px solid #f0f0f0;
+  color: var(--cinza-escuro);
+  font-size: 0.9rem;
+  vertical-align: middle;
+}
+
+.crm__tabela tr:last-child td { border-bottom: none; }
+.crm__tabela tr:hover td { background: #fafff9; }
+
+.crm__acoes {
+  display: flex;
+  gap: 8px;
+}
+
+.crm__btn {
+  padding: 6px 14px;
+  border-radius: 6px;
+  border: none;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: var(--fonte-corpo);
+  transition: all 0.2s;
+}
+
+.crm__btn--editar { background: #e3f2fd; color: #1976d2; }
+.crm__btn--editar:hover { background: #1976d2; color: #fff; }
+.crm__btn--excluir { background: #fdecea; color: #d32f2f; }
+.crm__btn--excluir:hover { background: #d32f2f; color: #fff; }
+.crm__btn--ver { background: var(--verde-suave); color: var(--verde); }
+.crm__btn--ver:hover { background: var(--verde); color: #fff; }
+.crm__btn--salvar { background: var(--verde); color: #fff; padding: 10px 24px; }
+.crm__btn--salvar:hover { background: var(--verde-escuro); }
+.crm__btn--cancelar { background: #f5f5f5; color: var(--cinza); padding: 10px 24px; }
+.crm__btn--cancelar:hover { background: #e0e0e0; }
+
+.crm__badge {
+  padding: 4px 10px;
+  border-radius: 50px;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.crm__badge--lido { background: #e8f5e9; color: #2e7d32; }
+.crm__badge--nao-lido { background: #fff3e0; color: #e65100; }
+.crm__badge--ativo { background: var(--verde-suave); color: var(--verde); }
+.crm__badge--inativo { background: #fdecea; color: #c62828; }
+
+@media (max-width: 1024px) {
+  .crm__sidebar { transform: translateX(-100%); }
+  .crm__sidebar--aberta { transform: translateX(0); }
+  .crm__overlay { display: block; }
+  .crm__main { margin-left: 0; }
+  .crm__hamburger { display: block; }
+  .crm__conteudo { padding: 20px 16px; }
+}

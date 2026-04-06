@@ -1,0 +1,90 @@
+/* pages/crm/CRMGaleria.css */
+.galeria-upload__area {
+  border: 3px dashed var(--verde-medio);
+  border-radius: var(--radius);
+  padding: 48px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s;
+  background: var(--verde-suave);
+}
+
+.galeria-upload__area:hover {
+  border-color: var(--verde);
+  background: #dff0e5;
+}
+
+.galeria-upload__area span { font-size: 3.5rem; display: block; margin-bottom: 12px; }
+.galeria-upload__area h3 { font-size: 1.2rem; font-weight: 800; color: var(--verde-escuro); margin-bottom: 6px; }
+.galeria-upload__area p { color: var(--cinza); margin-bottom: 4px; }
+.galeria-upload__area small { font-size: 0.8rem; color: var(--cinza); }
+
+.galeria-grid-crm {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.galeria-crm-item {}
+
+.galeria-crm-item__img {
+  position: relative;
+  aspect-ratio: 1;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: var(--verde-suave);
+}
+
+.galeria-crm-item__img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s;
+}
+
+.galeria-crm-item:hover .galeria-crm-item__img img { transform: scale(1.05); }
+
+.galeria-crm-item__acoes {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.galeria-crm-item:hover .galeria-crm-item__acoes { opacity: 1; }
+
+.galeria-crm-item__legenda {
+  font-size: 0.82rem;
+  color: var(--cinza);
+  margin-top: 8px;
+  cursor: pointer;
+  padding: 4px 6px;
+  border-radius: 4px;
+  transition: background 0.2s;
+  min-height: 28px;
+}
+
+.galeria-crm-item__legenda:hover { background: var(--verde-suave); color: var(--verde); }
+.galeria-crm-item__legenda em { color: #bbb; font-style: italic; }
+
+.galeria-crm-item__legenda-edit input {
+  width: 100%;
+  padding: 6px 10px;
+  border: 2px solid var(--verde);
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-family: var(--fonte-corpo);
+  margin-top: 6px;
+}
+
+@media (max-width: 1100px) { .galeria-grid-crm { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 768px) { .galeria-grid-crm { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 480px) {
+  .galeria-upload__area { padding: 28px 16px; }
+  .galeria-grid-crm { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+}

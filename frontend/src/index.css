@@ -1,0 +1,318 @@
+/* ============================================================
+   Melhor Amigo Petshop - Estilos Globais
+   ============================================================ */
+
+:root {
+  --verde: #2d8a4e;
+  --verde-escuro: #1e6636;
+  --verde-claro: #4caf70;
+  --verde-suave: #e8f5ee;
+  --verde-medio: #a8d5b5;
+  --branco: #ffffff;
+  --cinza-claro: #f8f9fa;
+  --cinza: #6c757d;
+  --cinza-escuro: #343a40;
+  --preto: #1a1a1a;
+  --sombra: 0 4px 20px rgba(45, 138, 78, 0.12);
+  --sombra-hover: 0 8px 30px rgba(45, 138, 78, 0.25);
+  --radius: 16px;
+  --radius-sm: 8px;
+  --radius-lg: 24px;
+  --transicao: all 0.3s ease;
+  --fonte-titulo: 'Playfair Display', serif;
+  --fonte-corpo: 'Nunito', sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--fonte-corpo);
+  color: var(--preto);
+  background-color: var(--branco);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  font-family: var(--fonte-corpo);
+}
+
+input, textarea, select {
+  font-family: var(--fonte-corpo);
+}
+
+/* ============================================================
+   COMPONENTES GLOBAIS
+   ============================================================ */
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Botões */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 28px;
+  border-radius: 50px;
+  font-weight: 700;
+  font-size: 1rem;
+  transition: var(--transicao);
+  cursor: pointer;
+  border: none;
+  text-decoration: none;
+}
+
+.btn-primario {
+  background: var(--verde);
+  color: var(--branco);
+  box-shadow: 0 4px 15px rgba(45, 138, 78, 0.3);
+}
+
+.btn-primario:hover {
+  background: var(--verde-escuro);
+  transform: translateY(-2px);
+  box-shadow: var(--sombra-hover);
+}
+
+.btn-secundario {
+  background: transparent;
+  color: var(--verde);
+  border: 2px solid var(--verde);
+}
+
+.btn-secundario:hover {
+  background: var(--verde-suave);
+  transform: translateY(-2px);
+}
+
+.btn-branco {
+  background: var(--branco);
+  color: var(--verde);
+  box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+}
+
+.btn-branco:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+}
+
+/* Cards */
+.card {
+  background: var(--branco);
+  border-radius: var(--radius);
+  box-shadow: var(--sombra);
+  overflow: hidden;
+  transition: var(--transicao);
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--sombra-hover);
+}
+
+/* Seções */
+.secao {
+  padding: 80px 0;
+}
+
+.secao-titulo {
+  font-family: var(--fonte-titulo);
+  font-size: 2.4rem;
+  color: var(--preto);
+  margin-bottom: 12px;
+  line-height: 1.2;
+}
+
+.secao-subtitulo {
+  font-size: 1.1rem;
+  color: var(--cinza);
+  margin-bottom: 48px;
+  max-width: 600px;
+}
+
+.secao-header {
+  text-align: center;
+  margin-bottom: 48px;
+}
+
+.secao-header .secao-subtitulo {
+  margin: 12px auto 0;
+}
+
+.badge-verde {
+  display: inline-block;
+  background: var(--verde-suave);
+  color: var(--verde);
+  padding: 6px 16px;
+  border-radius: 50px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 16px;
+}
+
+/* Grid de cards */
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+
+.grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+/* Formulários */
+.form-grupo {
+  margin-bottom: 20px;
+}
+
+.form-grupo label {
+  display: block;
+  font-weight: 700;
+  color: var(--cinza-escuro);
+  margin-bottom: 8px;
+  font-size: 0.95rem;
+}
+
+.form-grupo input,
+.form-grupo textarea,
+.form-grupo select {
+  width: 100%;
+  padding: 14px 18px;
+  border: 2px solid #e0e0e0;
+  border-radius: var(--radius-sm);
+  font-size: 1rem;
+  transition: var(--transicao);
+  background: var(--branco);
+  color: var(--preto);
+}
+
+.form-grupo input:focus,
+.form-grupo textarea:focus,
+.form-grupo select:focus {
+  outline: none;
+  border-color: var(--verde);
+  box-shadow: 0 0 0 3px rgba(45, 138, 78, 0.1);
+}
+
+.form-grupo textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+/* Mensagens de feedback */
+.alerta {
+  padding: 14px 18px;
+  border-radius: var(--radius-sm);
+  margin-bottom: 20px;
+  font-weight: 600;
+}
+
+.alerta-sucesso {
+  background: #d4edda;
+  color: #155724;
+  border: 1px solid #c3e6cb;
+}
+
+.alerta-erro {
+  background: #f8d7da;
+  color: #721c24;
+  border: 1px solid #f5c6cb;
+}
+
+/* Loading */
+.loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 60px;
+  color: var(--cinza);
+  gap: 12px;
+  font-size: 1.1rem;
+}
+
+.spinner {
+  width: 32px;
+  height: 32px;
+  border: 3px solid var(--verde-suave);
+  border-top-color: var(--verde);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Paginação */
+.paginacao {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 40px;
+}
+
+.paginacao button {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 2px solid #e0e0e0;
+  background: var(--branco);
+  color: var(--cinza-escuro);
+  font-weight: 700;
+  transition: var(--transicao);
+}
+
+.paginacao button.ativo,
+.paginacao button:hover {
+  background: var(--verde);
+  color: var(--branco);
+  border-color: var(--verde);
+}
+
+/* ============================================================
+   RESPONSIVIDADE
+   ============================================================ */
+
+@media (max-width: 1024px) {
+  .grid-4 { grid-template-columns: repeat(2, 1fr); }
+  .grid-3 { grid-template-columns: repeat(2, 1fr); }
+  .secao-titulo { font-size: 2rem; }
+}
+
+@media (max-width: 768px) {
+  .secao { padding: 60px 0; }
+  .secao-titulo { font-size: 1.8rem; }
+  .grid-3, .grid-4 { grid-template-columns: 1fr; }
+  .container { padding: 0 16px; }
+  .btn { padding: 12px 22px; font-size: 0.95rem; }
+}

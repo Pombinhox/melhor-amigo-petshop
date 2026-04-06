@@ -1,0 +1,98 @@
+/* pages/crm/CRMProdutos.css */
+.form-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+/* Modal */
+.crm-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+.crm-modal__caixa {
+  background: var(--branco);
+  border-radius: var(--radius-lg);
+  width: 100%;
+  max-width: 620px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 24px 60px rgba(0,0,0,0.25);
+  animation: slideUp 0.3s ease;
+}
+
+@keyframes slideUp { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:translateY(0); } }
+
+.crm-modal__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px 28px;
+  border-bottom: 2px solid var(--verde-suave);
+  position: sticky;
+  top: 0;
+  background: var(--branco);
+  z-index: 1;
+}
+
+.crm-modal__header h3 { font-size: 1.2rem; font-weight: 800; color: var(--preto); }
+.crm-modal__header button {
+  background: var(--cinza-claro);
+  border: none;
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.crm-modal__header button:hover { background: #e0e0e0; }
+
+.crm-modal__form { padding: 24px 28px; }
+
+/* Upload de imagem */
+.produto-upload {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.produto-upload__preview {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+  border: 2px solid var(--verde-medio);
+}
+
+.produto-upload__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  background: var(--verde-suave);
+  color: var(--verde-escuro);
+  border-radius: 50px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  border: 2px dashed var(--verde-medio);
+}
+
+.produto-upload__btn:hover { background: var(--verde); color: #fff; border-style: solid; }
+
+@media (max-width: 600px) {
+  .form-grid-2 { grid-template-columns: 1fr; }
+  .crm-modal__caixa { max-height: 95vh; }
+  .crm-modal__form { padding: 16px; }
+}

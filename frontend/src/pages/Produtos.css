@@ -1,0 +1,226 @@
+/* pages/Produtos.css */
+.pagina-hero {
+  padding: 160px 0 80px;
+  text-align: center;
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+}
+
+.pagina-hero--produtos { background: linear-gradient(135deg, var(--verde-escuro), var(--verde-claro)); }
+.pagina-hero--galeria { background: linear-gradient(135deg, #1a3a4a, #2d6a8a); }
+.pagina-hero--contato { background: linear-gradient(135deg, var(--verde-escuro), var(--verde)); }
+
+.pagina-hero__titulo {
+  font-family: var(--fonte-titulo);
+  font-size: 3rem;
+  color: #fff;
+  margin: 12px 0;
+}
+
+.pagina-hero__sub {
+  font-size: 1.1rem;
+  color: rgba(255,255,255,0.8);
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+/* Busca */
+.produtos__busca {
+  margin-bottom: 32px;
+}
+
+.produtos__input-busca {
+  width: 100%;
+  max-width: 500px;
+  padding: 14px 20px;
+  border: 2px solid #e0e0e0;
+  border-radius: 50px;
+  font-size: 1rem;
+  font-family: var(--fonte-corpo);
+  transition: all 0.3s;
+  display: block;
+  margin: 0 auto;
+}
+
+.produtos__input-busca:focus {
+  outline: none;
+  border-color: var(--verde);
+  box-shadow: 0 0 0 3px rgba(45,138,78,0.1);
+}
+
+/* Filtros */
+.categorias-filtro {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 40px;
+  justify-content: center;
+}
+
+.categorias-filtro__btn {
+  padding: 10px 20px;
+  border-radius: 50px;
+  border: 2px solid #e0e0e0;
+  background: var(--branco);
+  color: var(--cinza);
+  font-weight: 700;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.3s;
+  font-family: var(--fonte-corpo);
+}
+
+.categorias-filtro__btn:hover {
+  border-color: var(--verde);
+  color: var(--verde);
+  background: var(--verde-suave);
+}
+
+.categorias-filtro__btn--ativo {
+  background: var(--verde);
+  color: #fff;
+  border-color: var(--verde);
+}
+
+/* Grid */
+.produtos__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+
+/* Card */
+.prod-card {
+  background: var(--branco);
+  border-radius: var(--radius);
+  box-shadow: var(--sombra);
+  overflow: hidden;
+  transition: var(--transicao);
+  display: flex;
+  flex-direction: column;
+}
+
+.prod-card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--sombra-hover);
+}
+
+.prod-card__img {
+  position: relative;
+  aspect-ratio: 4/3;
+  overflow: hidden;
+  background: var(--verde-suave);
+}
+
+.prod-card__img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s;
+}
+
+.prod-card:hover .prod-card__img img { transform: scale(1.06); }
+
+.prod-card__img-ph {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 4.5rem;
+  background: linear-gradient(135deg, var(--verde-suave), var(--verde-medio));
+}
+
+.prod-card__destaque {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: #ff9800;
+  color: #fff;
+  padding: 4px 10px;
+  border-radius: 50px;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.prod-card__cat {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  background: rgba(0,0,0,0.6);
+  color: #fff;
+  padding: 4px 12px;
+  border-radius: 50px;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.prod-card__corpo {
+  padding: 24px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.prod-card__corpo h3 {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: var(--preto);
+  margin-bottom: 10px;
+}
+
+.prod-card__corpo p {
+  color: var(--cinza);
+  font-size: 0.9rem;
+  line-height: 1.6;
+  flex: 1;
+  margin-bottom: 16px;
+}
+
+.prod-card__preco {
+  font-size: 1.5rem;
+  font-weight: 900;
+  color: var(--verde);
+  margin-bottom: 16px;
+}
+
+.prod-card__btn {
+  width: 100%;
+  justify-content: center;
+  font-size: 0.9rem;
+  padding: 12px 20px;
+}
+
+/* Vazio */
+.produtos__vazio {
+  text-align: center;
+  padding: 80px 20px;
+  color: var(--cinza);
+}
+
+.produtos__vazio span { font-size: 4rem; display: block; margin-bottom: 16px; }
+.produtos__vazio h3 { font-size: 1.4rem; color: var(--cinza-escuro); margin-bottom: 8px; }
+
+/* CTA */
+.produtos__cta {
+  text-align: center;
+  margin-top: 64px;
+  padding-top: 48px;
+  border-top: 2px solid var(--verde-suave);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.produtos__cta p { color: var(--cinza); font-size: 1.1rem; }
+
+@media (max-width: 1024px) {
+  .produtos__grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 640px) {
+  .produtos__grid { grid-template-columns: 1fr; }
+  .pagina-hero__titulo { font-size: 2.2rem; }
+}

@@ -1,0 +1,153 @@
+/* pages/Contato.css */
+.contato__corpo {
+  padding-top: 60px;
+  padding-bottom: 80px;
+}
+
+.contato__grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 60px;
+  align-items: start;
+}
+
+.contato__form-box {
+  background: var(--branco);
+  border-radius: var(--radius-lg);
+  padding: 48px;
+  box-shadow: var(--sombra);
+}
+
+.contato__form-box h2 {
+  font-family: var(--fonte-titulo);
+  font-size: 1.8rem;
+  color: var(--preto);
+  margin-bottom: 6px;
+}
+
+.contato__form-box > p {
+  color: var(--cinza);
+  margin-bottom: 28px;
+}
+
+.form-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.form-grupo--checkbox {
+  margin-top: 4px;
+}
+
+.checkbox-label {
+  display: flex !important;
+  align-items: flex-start;
+  gap: 12px;
+  cursor: pointer;
+  font-weight: 600 !important;
+  color: var(--cinza-escuro) !important;
+}
+
+.checkbox-label input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  accent-color: var(--verde);
+  flex-shrink: 0;
+}
+
+.contato__btn-enviar {
+  width: 100%;
+  justify-content: center;
+  padding: 16px;
+  font-size: 1.05rem;
+  margin-top: 8px;
+}
+
+.contato__btn-enviar:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+/* Info cards */
+.contato__info {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.contato__info-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  background: var(--branco);
+  border-radius: var(--radius);
+  padding: 20px 24px;
+  box-shadow: var(--sombra);
+  transition: var(--transicao);
+}
+
+.contato__info-card:hover {
+  transform: translateX(4px);
+  box-shadow: var(--sombra-hover);
+}
+
+.contato__info-card > span {
+  font-size: 1.8rem;
+  flex-shrink: 0;
+}
+
+.contato__info-card h4 {
+  font-size: 0.85rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: var(--verde);
+  letter-spacing: 0.5px;
+  margin-bottom: 4px;
+}
+
+.contato__info-card p {
+  color: var(--cinza-escuro);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.contato__mapa {
+  margin-top: 4px;
+}
+
+.contato__mapa-placeholder {
+  height: 200px;
+  background: linear-gradient(135deg, var(--verde-suave), var(--verde-medio));
+  border-radius: var(--radius);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: var(--verde);
+  font-weight: 600;
+  font-size: 3rem;
+}
+
+.contato__mapa-placeholder p {
+  font-size: 0.95rem;
+  text-align: center;
+}
+
+.contato__mapa-placeholder small {
+  font-size: 0.8rem;
+  color: var(--verde-claro);
+}
+
+@media (max-width: 1024px) {
+  .contato__grid { grid-template-columns: 1fr; }
+  .contato__form-box { padding: 32px; }
+}
+
+@media (max-width: 600px) {
+  .form-grid-2 { grid-template-columns: 1fr; }
+  .contato__form-box { padding: 24px; }
+}
